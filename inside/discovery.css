@@ -1,0 +1,66 @@
+.bar #search{margin-inline:0;color:var(--navy);gap:10px}
+@media(min-width:1120px){
+ .bar #search{width:128px;min-height:40px;padding-inline:16px;border-radius:32px;background:#e8edf5;font-size:14px;justify-content:start}
+ .bar #search::after{content:"جست‌وجو"}
+ .bar #search svg{width:18px}
+ .bar #search:hover{background:#dfe6f2}
+ .bar .tools{gap:clamp(16px,2vw,34px)}
+}
+dialog.topSearch{max-width:100%;width:min(720px,100%);margin:0 auto;inset:0 0 auto;max-height:92dvh;border:0;border-radius:0 0 16px 16px;padding:0 32px 22px;overscroll-behavior:contain}
+.topSearch .modalHead{color:var(--navy);padding:16px 0 12px}
+.topSearch #modalName{font-size:21px}
+.topSearch #inside{display:block}
+.findField{display:flex;align-items:center;gap:14px;padding:0 18px;background:var(--paper);color:var(--navy);border:1px solid #c5cfde;border-radius:8px}
+.findField:focus-within{border-color:var(--navy)}
+dialog.topSearch .findField input{min-width:0;width:100%;height:54px;padding:0;border:0;outline:none;background:none;color:var(--ink);font:500 16px Kamand,Tahoma,sans-serif}
+.findField input::placeholder{color:var(--sub)}
+.findField input::-webkit-search-cancel-button{display:none}
+.findInfo{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--sub);height:52px;padding-top:6px}
+.findInfo button{font-size:14px;color:#a33c23}
+.findInfo [hidden]{display:none}
+dialog.topSearch #results{max-height:min(432px,calc(92dvh - 215px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+dialog.topSearch #results>a{display:flex;align-items:center;justify-content:start;gap:16px;min-height:75px;border-radius:0;padding:10px 6px;border-top:1px solid var(--rule);color:var(--navy);text-align:right;width:100%}
+.findThumb{display:grid;place-items:center;width:68px;height:50px;border-radius:5px;background:var(--paper);flex:none;overflow:hidden}
+.findThumb img{width:100%;height:100%;object-fit:cover;min-height:0}
+.findThumb img[src*="/t"][src$=".webp"]:not([src$="tools.webp"]){object-position:top}
+.findText{display:grid;gap:2px;line-height:1.55}
+.findText strong{font-size:16px;font-weight:700}
+.findText small{font-size:13px;color:var(--sub)}
+#results>a>svg{margin-inline-start:auto}
+dialog.topSearch #results>a:is(:focus-visible,:hover){background:var(--paper);color:#ab3920;outline-offset:-3px}
+#results p{font-size:15px}
+.tryLesson{display:inline-flex;gap:12px;margin-inline-start:24px;color:var(--navy);font-size:16px;font-weight:700}
+.tryLesson:hover{color:#ab3920}
+@media(max-width:680px){
+ dialog.topSearch{padding-inline:18px;padding-bottom:14px}
+ .topSearch .modalHead{padding-block:10px}
+ .topSearch #modalName{font-size:18px}
+ .findField{padding-inline:12px;gap:10px}
+ .findThumb{width:54px;height:44px}
+ dialog.topSearch #results>a{gap:12px;padding:9px 0;min-height:68px}
+ .findText strong{font-size:15px}
+ .tryLesson{margin:14px 0 0;display:flex;justify-content:start}
+}
+@media(prefers-reduced-motion:no-preference){
+ .topSearch #results>a>svg{transition:transform .16s ease-out}
+ .topSearch #results>a:focus-visible>svg{transform:translateX(-4px)}
+ @media(hover:hover) and (pointer:fine){.topSearch #results>a:hover>svg{transform:translateX(-4px)}}
+ .portal img{animation:none}
+}
+@media(prefers-reduced-motion:reduce){dialog.topSearch,dialog.topSearch::backdrop{transition:none!important;animation:none!important}}
+/* One opaque surface keeps the results readable while the sheet moves. */
+@media(prefers-reduced-motion:no-preference){
+ body dialog.topSearch,body dialog.topSearch[open]{
+  animation:none;opacity:1;transform:translateY(-101%);
+  transition:transform 245ms cubic-bezier(.27,.75,.22,1),overlay 245ms allow-discrete,display 245ms allow-discrete
+ }
+ body dialog.topSearch[open]{transform:none}
+ @starting-style{body dialog.topSearch[open]{transform:translateY(-101%)}}
+ body dialog.topSearch::backdrop{background:rgb(9 23 44 / 0);transition:background-color .19s ease-out,overlay .24s allow-discrete,display .24s allow-discrete}
+ body dialog.topSearch[open]::backdrop{background:rgb(9 23 44 / .5)}
+ @starting-style{body dialog.topSearch[open]::backdrop{background:rgb(9 23 44 / 0)}}
+ @supports not (transition-behavior:allow-discrete){
+  body dialog.topSearch[open]{animation:findDrop 245ms ease-out}
+  @keyframes findDrop{from{transform:translateY(-101%)}to{transform:none}}
+ }
+}
