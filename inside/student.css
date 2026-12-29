@@ -27,3 +27,30 @@
 .stBand:has(.entry){flex:1;display:grid;align-items:center}
 @media(max-width:800px){.stExercise>img{max-width:100%}.stHero.entry{padding-block:42px}}
 @media(max-width:610px){.stQuestion h1{font-size:clamp(20px,6.1vw,25px)!important}}
+
+/* Student portal motion */
+.stTabs a,.studyLink,.stRecaps a,.stBottom a,.real{transition:color .18s ease,transform .18s var(--ease-out)}
+.studyLink svg,.stRecaps a svg,.choices svg{transition:transform .2s var(--ease-out)}
+.choices a:active{transform:scale(0.985)}
+.stRecaps img{transition:transform .34s var(--ease-out)}
+.meter{overflow:hidden}
+.meter div{transform-origin:right center}
+.inkbar{transform-origin:right center}
+@media(hover:hover) and (pointer:fine){
+ .studyLink:hover{transform:translateX(-4px)}
+ .studyLink:hover svg,.stRecaps a:hover svg,.choices a:hover svg{transform:translateX(-4px)}
+ .choices a:hover{transform:translateX(-3px)}
+ .stRecaps a:hover img{transform:scale(1.03)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .inkbar{animation:imhBar .24s var(--ease-out) both}
+ .meter div{animation:imhMeter .44s var(--ease-out) .06s both}
+ .stSymbol{animation:imhBadge .36s var(--ease-out) .05s both}
+ main.view-in .studyLink,main.view-in .choices a,main.view-in .stRecaps a{animation:imhCard .26s var(--ease-out) both}
+ main.view-in .studyLink:nth-child(2),main.view-in .choices a:nth-child(2),main.view-in .stRecaps a:nth-child(2){animation-delay:35ms}
+ main.view-in .studyLink:nth-child(3),main.view-in .choices a:nth-child(3),main.view-in .stRecaps a:nth-child(3){animation-delay:70ms}
+ main.view-in .studyLink:nth-child(4),main.view-in .choices a:nth-child(4),main.view-in .stRecaps a:nth-child(4){animation-delay:105ms}
+ @keyframes imhBar{from{transform:scaleX(0.35);opacity:0}to{transform:scaleX(1);opacity:1}}
+ @keyframes imhMeter{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ @keyframes imhBadge{from{opacity:0;transform:scale(0.88)}to{opacity:1;transform:scale(1)}}
+}

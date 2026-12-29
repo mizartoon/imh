@@ -400,3 +400,81 @@ header a:hover,header nav a:hover,.onsite:hover{color:#ae3a26}
 .pitch .btn{background:white;color:var(--ink);padding-inline:24px 6px}
 @media(max-width:940.99px){.split .btn,.pitch .btn{gap:14px;padding-right:16px}.split .btn{padding-left:16px}}
 @media(max-width:740.99px){.workcopy p{margin-block:12px 24px}.split .btn,.pitch .btn{font-size:15px}}
+
+/* Motion System — Emil Kowalski curves, GPU-only transform/opacity */
+:root{
+ --ease-out:cubic-bezier(0.23,1,0.32,1);
+ --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+ --ease-drawer:cubic-bezier(0.32,0.72,0,1);
+}
+.explore,.btn,.login,#search,#hamb,.levels button,.options button,#gallery button,.choices a{
+ transition:transform .14s var(--ease-out),background-color .18s ease,color .18s ease,border-color .18s ease;
+}
+.explore:active,.btn:active,.login:active,#search:active,#hamb:active,.levels button:active,.options button:active{transform:scale(0.97)}
+.explore .disc,.btn .disc{transition:transform .2s var(--ease-out)}
+.course,.teacher,.article,.family>a{overflow:visible}
+.course img,.family img,.academyGrid>img,#gallery img{transition:transform .38s var(--ease-out)}
+summary svg{transition:transform .22s var(--ease-out),color .18s ease}
+details[open] summary svg{transform:rotate(90deg)}
+#drawer::backdrop,dialog.topSearch::backdrop,dialog::backdrop{transition:opacity .24s var(--ease-out)}
+
+@media(hover:hover) and (pointer:fine){
+ .explore:hover .disc,.btn:hover .disc{transform:scale(1.04)}
+ .explore:hover .disc svg,.btn:hover .disc svg{transform:translateX(-4px)}
+ .course:hover img,.family>a:hover img{transform:scale(1.03)}
+ .teacher:hover:before{transform:translateY(-4px)}
+ .teacher img{transition:transform .28s var(--ease-out)}
+ .teacher:hover img{transform:translateY(-3px)}
+ .article{transition:transform .2s var(--ease-out),color .18s ease}
+ .article:hover{transform:translateX(-4px)}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ /* Dialog & topSearch smooth enter/exit */
+ dialog:not(#drawer):not(.topSearch){
+  transition:opacity .22s var(--ease-out),transform .22s var(--ease-out),display .22s allow-discrete,overlay .22s allow-discrete;
+  opacity:0;transform:scale(0.96) translateY(8px);
+ }
+ dialog:not(#drawer):not(.topSearch)[open]{opacity:1;transform:scale(1) translateY(0);animation:none}
+ @starting-style{dialog:not(#drawer):not(.topSearch)[open]{opacity:0;transform:scale(0.96) translateY(8px)}}
+
+ #drawer,#drawer[open]{transition:transform .29s var(--ease-drawer),display .29s allow-discrete,overlay .29s allow-discrete}
+
+ @media(min-width:941px){
+  dialog.topSearch,dialog.topSearch[open]{
+   animation:none;
+   transition:transform .27s var(--ease-drawer),opacity .22s var(--ease-out),display .27s allow-discrete,overlay .27s allow-discrete;
+  }
+  dialog.topSearch{transform:translateY(-100%);opacity:0}
+  dialog.topSearch[open]{transform:translateY(0);opacity:1}
+  @starting-style{dialog.topSearch[open]{transform:translateY(-100%);opacity:0}}
+ }
+
+ /* Hero Sun Window choreography */
+ .message h1{animation:imhRise .44s var(--ease-out) both}
+ .subject{animation:imhRise .42s var(--ease-out) .07s both}
+ .paths{animation:imhRise .42s var(--ease-out) .14s both}
+ .spark{transform-origin:center;animation:imhSpark .52s var(--ease-out) .2s both}
+ .portal{animation:imhPortal .54s var(--ease-out) .06s both}
+ .portal img{animation:imhFloat 7.5s var(--ease-in-out) .6s infinite alternate}
+ .orbit{animation:imhFade .65s var(--ease-out) .14s both}
+ @keyframes imhRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes imhPortal{from{opacity:0;transform:translateY(16px) scale(0.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+ @keyframes imhSpark{from{opacity:0;transform:scaleX(-1) scale(0.84) rotate(-8deg)}to{opacity:1;transform:scaleX(-1) scale(1) rotate(0)}}
+ @keyframes imhFloat{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+ @keyframes imhFade{from{opacity:0}to{opacity:1}}
+
+ /* Filter & gallery swap transitions */
+ .swap-in{animation:imhSwap .22s var(--ease-out) both}
+ @keyframes imhSwap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+ /* Scroll-triggered reveals */
+ [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .4s var(--ease-out),transform .4s var(--ease-out);transition-delay:var(--d,0ms)}
+ [data-reveal="in"]{opacity:1;transform:translateY(0)}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+ [data-reveal]{opacity:1!important;transform:none!important}
+ .explore,.btn,.login,#search,#hamb,.levels button,.options button,.choices a{transition:opacity .12s ease,background-color .12s ease,color .12s ease!important}
+}

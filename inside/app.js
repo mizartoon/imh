@@ -156,8 +156,9 @@ const studentPages={desk,login,library,learn:()=>classroom(false),quiz:()=>exerc
 
 const pages={...studentPages,courses,workshops,team,journal,academy,faq:questions,contact,home:()=>home.replace(/assets\/([\w.]+)/g,(_,n)=>src(n)).replace('https://irmixology.com/دورهها/','#courses').replace('https://irmixology.com/درباره-ما/','#academy').replace('https://irmixology.com/سوالات-متداول/','#faq')};
 let gi=0,photos=[0,1,11,12,4,10];
-function slide(d){gi=(gi+d+3)%3;$('#gallery').innerHTML=photos.slice(gi*2,gi*2+2).map(i=>pic('p'+i,'کارگاه خانه میکسولوژی')).join('');$('#counter').textContent=fa(gi+1)+' از ۳'}
-function group(i){document.querySelectorAll('.family').forEach((el,k)=>el.hidden=!!i&&k!==i-1);document.querySelectorAll('[data-group]').forEach((el,k)=>el.setAttribute('aria-pressed',i===k));$('.shelf').classList.toggle('focus',!!i);$('#count').textContent=fa(items.filter(it=>!i||it.g===i-1).length)+' دوره'}
+function anim(el,cls='swap-in'){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+function slide(d){gi=(gi+d+3)%3;$('#gallery').innerHTML=photos.slice(gi*2,gi*2+2).map(i=>pic('p'+i,'کارگاه خانه میکسولوژی')).join('');$('#counter').textContent=fa(gi+1)+' از ۳';anim($('#gallery'))}
+function group(i){document.querySelectorAll('.family').forEach((el,k)=>el.hidden=!!i&&k!==i-1);document.querySelectorAll('[data-group]').forEach((el,k)=>el.setAttribute('aria-pressed',i===k));$('.shelf').classList.toggle('focus',!!i);$('#count').textContent=fa(items.filter(it=>!i||it.g===i-1).length)+' دوره';anim($('.shelf'))}
 function catalog(l){
 document.querySelectorAll('[data-level]').forEach((el,j)=>el.setAttribute('aria-pressed',j===l));
 $('#catalog').innerHTML=list(programs,([name,details],i)=>l===1&&i===1||l===2&&i===0?'':`<a class="course" href="#courses-${i+1}">${pic('c'+i)}<span class="row"><strong>${name}</strong>${icon()}</span><small>${l&&i>1?(l===1?'مقدماتی':'پیشرفته'):details}</small></a>`)
@@ -174,7 +175,7 @@ let [k,g]=location.hash.slice(1).split('-'),i=+k.replace(/\D/g,'');if(!all.some(
 current=k;let cat=k.startsWith('person')?'team':k.startsWith('course')?'courses':k.startsWith('post')?'journal':k;
 let title=all.find(([a])=>a===k)[1];document.title=title+' | خانه میکسولوژی ایران';
 document.querySelectorAll('header a,#links a').forEach(a=>{a.removeAttribute('aria-current');if(a.hash==='#'+cat)a.setAttribute('aria-current','page')});
-let main=$('main');main.id='body';main.innerHTML=pages[k]?pages[k]():cat==='courses'?lesson(items[i]):cat==='team'?person(i):story(i);
+let main=$('main');main.id='body';main.innerHTML=pages[k]?pages[k]():cat==='courses'?lesson(items[i]):cat==='team'?person(i):story(i);anim(main,'view-in');
 if(k==='courses')group(+g||0);
 if(k==='home'){
 catalog(0);

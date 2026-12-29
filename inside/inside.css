@@ -30,3 +30,29 @@ main:focus{outline:none}main{min-height:44vh}header a[aria-current=page],#drawer
 @media(max-width:610px){.options{display:grid;grid-template-columns:repeat(5,max-content);gap:0;justify-content:space-between}.options button{padding-inline:6px}.options button:first-child{min-width:44px}}
 @media(max-width:362px){.options button{padding-inline:4px;font-size:12px}}
 
+/* Inner pages motion */
+.family>a{overflow:hidden;border-radius:6px}
+.lessonRow,.contactlist a,.locations button,.mentor,.author,.story{transition:color .18s ease,background-color .18s ease,transform .18s var(--ease-out)}
+.lessonRow svg,.story>svg,.mentor svg,.author svg,.contactlist svg,.locations svg{transition:transform .2s var(--ease-out),color .18s ease}
+.arc{transition:transform .24s var(--ease-out),background-color .2s ease}
+.arc img,.story img{transition:transform .32s var(--ease-out)}
+.story>div:first-child{overflow:hidden}
+@media(hover:hover) and (pointer:fine){
+ .lessonRow:hover svg,.story:hover>svg,.mentor:hover svg,.author:hover svg,.contactlist a:hover svg,.locations button:hover svg{transform:translateX(-5px)}
+ .mentor:hover .arc{transform:translateY(-4px);background:#e5eaf2}
+ .mentor:hover .arc img{transform:scale(1.03)}
+ .story:hover img{transform:scale(1.04)}
+ .lessonRow:hover,.contactlist a:hover,.locations button:hover{transform:translateX(-3px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ main.view-in{animation:imhView .24s var(--ease-out) both}
+ @keyframes imhView{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+ main.view-in .family,main.view-in .mentor,main.view-in .story,main.view-in .numbered,main.view-in .contactlist a,main.view-in .locations button{animation:imhCard .28s var(--ease-out) both}
+ main.view-in .family:nth-child(2),main.view-in .mentor:nth-child(2),main.view-in .story:nth-child(2),main.view-in .numbered:nth-child(2){animation-delay:35ms}
+ main.view-in .family:nth-child(3),main.view-in .mentor:nth-child(3),main.view-in .story:nth-child(3),main.view-in .numbered:nth-child(3){animation-delay:70ms}
+ main.view-in .family:nth-child(4),main.view-in .mentor:nth-child(4),main.view-in .story:nth-child(4),main.view-in .numbered:nth-child(4){animation-delay:105ms}
+ main.view-in .mentor:nth-child(5),main.view-in .story:nth-child(5),main.view-in .numbered:nth-child(5){animation-delay:140ms}
+ main.view-in .story:nth-child(6),main.view-in .numbered:nth-child(6){animation-delay:175ms}
+ @keyframes imhCard{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+}
+
